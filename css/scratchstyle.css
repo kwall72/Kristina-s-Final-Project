@@ -4,6 +4,10 @@ body{
             color: purple;
             background-color: rgb(127, 167, 136);
         }
+h1{
+    color: ivory;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 .video-container {
     width: 100%;
     max-width: 900px;
