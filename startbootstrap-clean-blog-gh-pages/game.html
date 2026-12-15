@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temple Builder Challenge</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(180deg, #e8e6fa, #fff4ed, #e5f0e3);
+    color: #514b62;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+h1 {
+    color: #655b86;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.intro {
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.game {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.panel {
+    background: rgba(255,255,255,0.8);
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(80,70,100,0.12);
+    min-width: 0;
+}
+
+h2 {
+    color: #756a98;
+    margin-top: 0;
+}
+
+/* DROPDOWN MENU POSITIONING */
+
+.panel .choice {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    position: static !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 18px 0 !important;
+    padding: 0 !important;
+    gap: 7px;
+    text-align: left !important;
+}
+
+.panel .choice label {
+    display: block !important;
+    position: static !important;
+    float: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    font-weight: bold;
+}
+
+.panel .choice select {
+    display: block !important;
+    position: static !important;
+    float: none !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #c9bfdc;
+    border-radius: 9px;
+    background: #fffdf8;
+    color: #514b62;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+/* TEMPLE PREVIEW */
+
+#temple {
+    background: linear-gradient(#dce9f8, #fff5ed);
+    border-radius: 16px;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 15px;
+    position: relative;
+}
+
+#temple::before {
+    content: "✦       ☁       ✧";
+    position: absolute;
+    top: 25px;
+    color: #ffffff;
+    font-size: 24px;
+    letter-spacing: 20px;
+}
+
+.temple-art {
+    width: 320px;
+    height: 365px;
+    position: relative;
+    transform: scale(0.85);
+    transform-origin: center center;
+    flex-shrink: 0;
+}
+
+/* SPIRE */
+
+.spire {
+    position: absolute;
+    top: 5px;
+    left: 155px;
+    width: 10px;
+    height: 70px;
+    background: #d6aa45;
+    z-index: 4;
+}
+
+.spire::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: -4px;
+    width: 18px;
+    height: 12px;
+    background: inherit;
+    border-radius: 50% 50% 0 0;
+}
+
+.spire.gold { background: #d6aa45; }
+.spire.silver { background: #aeb8c7; }
+.spire.white { background: #ffffff; }
+
+/* TOWER */
+
+.tower-roof {
+    position: absolute;
+    top: 65px;
+    left: 105px;
+    width: 110px;
+    height: 35px;
+    background: #eee6dc;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+.tower {
+    position: absolute;
+    top: 95px;
+    left: 120px;
+    width: 80px;
+    height: 85px;
+    background: #fffaf0;
+    border: 3px solid #d8cdbd;
+    z-index: 2;
+}
+
+.tower.traditional {
+    width: 80px;
+    left: 120px;
+    height: 85px;
+}
+
+.tower.tall {
+    width: 65px;
+    left: 127px;
+    height: 105px;
+    top: 75px;
+}
+
+.tower.wide {
+    width: 110px;
+    left: 105px;
+    height: 75px;
+    top: 105px;
+}
+
+.tower-window {
+    width: 18px;
+    height: 32px;
+    background: #9bb6ce;
+    border-radius: 50% 50% 0 0;
+    margin: 23px auto;
+    border: 2px solid white;
+}
+
+/* MAIN BUILDING */
+
+.main-roof {
+    position: absolute;
+    top: 172px;
+    left: 15px;
+    width: 290px;
+    height: 48px;
+    background: #e8dfd4;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+.main-building {
+    position: absolute;
+    top: 208px;
+    left: 30px;
+    width: 260px;
+    height: 125px;
+    background: #fffaf0;
+    border: 3px solid #d8cdbd;
+    z-index: 1;
+}
+
+.main-building.white { background: #ffffff; }
+.main-building.cream { background: #fff0d8; }
+.main-building.pink { background: #f6e1e5; }
+
+/* COLUMNS */
+
+.columns {
+    display: flex;
+    justify-content: space-around;
+    position: absolute;
+    width: 100%;
+    top: 5px;
+    padding: 0 9px;
+}
+
+.columns span {
+    width: 17px;
+    height: 105px;
+    background: #eee6dc;
+    border: 2px solid #d3c8b9;
+}
+
+.columns.classic span { border-radius: 3px; }
+
+.columns.rounded span {
+    border-radius: 10px 10px 3px 3px;
+}
+
+.columns.modern span {
+    width: 10px;
+    border-radius: 0;
+    background: #e5e5e5;
+}
+
+/* WINDOWS */
+
+.windows {
+    position: absolute;
+    width: 100%;
+    top: 33px;
+    display: flex;
+    justify-content: center;
+    gap: 38px;
+    z-index: 2;
+}
+
+.windows span {
+    display: block;
+    width: 25px;
+    height: 48px;
+    background: #9bbbd2;
+    border: 3px solid white;
+}
+
+.windows.arched span {
+    border-radius: 50% 50% 0 0;
+}
+
+.windows.round span {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.windows.tall span {
+    width: 19px;
+    height: 65px;
+}
+
+/* FOUNDATION */
+
+.foundation {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 320px;
+    height: 32px;
+    background: #eee4d5;
+    border: 3px solid #d2c6b5;
+    border-radius: 3px;
+    z-index: 3;
+}
+
+.foundation.white-stone { background: #eeeae4; }
+.foundation.gray-stone { background: #aeb2b8; }
+.foundation.cream-stone { background: #e9d7b9; }
+
+/* BUTTONS */
+
+button {
+    background: #8275a4;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px;
+}
+
+button:hover {
+    background: #675b87;
+}
+
+#message {
+    color: #756a98;
+    font-weight: bold;
+    min-height: 25px;
+    margin-top: 15px;
+}
+
+/* SMALLER SCREENS */
+
+@media (max-width: 700px) {
+    .game {
+        grid-template-columns: 1fr;
+    }
+
+    #temple {
+        min-height: 400px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!--links to other pages-->
+    <a id="top" href="index.html">Home</a> |
+    <a href="passion.html">My Passion</a> |
+    <a href="#">Game</a><br><br>
+<h1>✧ Temple Builder Challenge ✧</h1>
+
+<p class="intro">
+    Welcome! Design your own temple by choosing the details
+    of each part. There are so many possibilities!
+</p>
+
+<div class="game">
+
+    <!-- BUILD YOUR TEMPLE -->
+
+    <div class="panel">
+
+        <h2>Build Your Temple</h2>
+
+        <div class="choice">
+            <label>1. Choose your foundation</label>
+            <select id="foundationChoice" onchange="updateTemple()">
+                <option value="white-stone">White Stone</option>
+                <option value="gray-stone">Gray Stone</option>
+                <option value="cream-stone">Cream Stone</option>
+            </select>
+        </div>
+
+        <div class="choice">
+            <label>2. Choose your columns</label>
+            <select id="columnsChoice" onchange="updateTemple()">
+                <option value="classic">Classic Columns</option>
+                <option value="rounded">Rounded Columns</option>
+                <option value="modern">Modern Columns</option>
+            </select>
+        </div>
+
+        <div class="choice">
+            <label>3. Choose your walls</label>
+            <select id="wallsChoice" onchange="updateTemple()">
+                <option value="white">White</option>
+                <option value="cream">Cream</option>
+                <option value="pink">Light Pink</option>
+            </select>
+        </div>
+
+        <div class="choice">
+            <label>4. Choose your windows</label>
+            <select id="windowsChoice" onchange="updateTemple()">
+                <option value="arched">Arched Windows</option>
+                <option value="round">Round Windows</option>
+                <option value="tall">Tall Windows</option>
+            </select>
+        </div>
+
+        <div class="choice">
+            <label>5. Choose your tower</label>
+            <select id="towerChoice" onchange="updateTemple()">
+                <option value="traditional">Traditional Tower</option>
+                <option value="tall">Tall Tower</option>
+                <option value="wide">Wide Tower</option>
+            </select>
+        </div>
+
+        <div class="choice">
+            <label>6. Choose your spire</label>
+            <select id="spireChoice" onchange="updateTemple()">
+                <option value="gold">Gold Spire</option>
+                <option value="silver">Silver Spire</option>
+                <option value="white">White Spire</option>
+            </select>
+        </div>
+
+        <button onclick="finishTemple()">Finish My Temple!</button>
+        <button onclick="resetTemple()">Start Over</button>
+
+        <p id="message">Your temple is waiting to be built!</p>
+
+    </div>
+
+    <!-- TEMPLE PREVIEW -->
+
+    <div class="panel">
+
+        <h2>Your Temple</h2>
+
+        <div id="temple">
+
+            <div class="temple-art">
+
+                <div id="spire" class="spire gold"></div>
+
+                <div class="tower-roof"></div>
+
+                <div id="tower" class="tower traditional">
+                    <div class="tower-window"></div>
+                </div>
+
+                <div class="main-roof"></div>
+
+                <div id="walls" class="main-building white">
+
+                    <div id="columns" class="columns classic">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div id="windows" class="windows arched">
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                </div>
+
+                <div id="foundation" class="foundation white-stone"></div>
+
+            </div>
+
+        </div>
+
+        <p>Watch your temple change as you make your choices!</p>
+
+    </div>
+
+</div>
+
+<script>
+
+function updateTemple() {
+
+    document.getElementById("foundation").className =
+        "foundation " + document.getElementById("foundationChoice").value;
+
+    document.getElementById("columns").className =
+        "columns " + document.getElementById("columnsChoice").value;
+
+    document.getElementById("walls").className =
+        "main-building " + document.getElementById("wallsChoice").value;
+
+    document.getElementById("windows").className =
+        "windows " + document.getElementById("windowsChoice").value;
+
+    document.getElementById("tower").className =
+        "tower " + document.getElementById("towerChoice").value;
+
+    document.getElementById("spire").className =
+        "spire " + document.getElementById("spireChoice").value;
+
+    document.getElementById("message").textContent =
+        "Your temple is taking shape! ✨";
+}
+
+function finishTemple() {
+
+    updateTemple();
+
+    document.getElementById("message").textContent =
+        "Congratulations! You built your very own temple! ♡";
+}
+
+function resetTemple() {
+
+    document.querySelectorAll("select").forEach(function(menu) {
+        menu.selectedIndex = 0;
+    });
+
+    updateTemple();
+
+    document.getElementById("message").textContent =
+        "Let's build a new temple!";
+}
+
+updateTemple();
+
+</script>
+
+</body>
+</html>
